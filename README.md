@@ -73,3 +73,20 @@ Good extensions include calendar reminders, CSV import/export, authentication fo
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## AI agent integration
+
+Use [SKILL.md](SKILL.md) with a shell-capable agent that shares the
+environment where ApplyWise runs. Start the API on `127.0.0.1:8000` as
+shown above. Try a read-only request with the bundled client:
+
+```sh
+echo '{"action":"overview"}' | python scripts/applywise_agent.py
+```
+
+The agent client uses the same API and database as the dashboard. Keep the
+server bound to loopback because the local API has no authentication.
+
+## Tests
+
+Install the app and `httpx`, then run `python -m unittest discover -s tests -v`.
