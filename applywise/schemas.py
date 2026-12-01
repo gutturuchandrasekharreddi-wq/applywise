@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
 
 Status = Literal["saved", "applied", "interview", "offer", "rejected", "withdrawn"]
 
@@ -36,6 +36,13 @@ class ApplicationUpdate(BaseModel):
     applied_on: date | None = None
     follow_up_on: date | None = None
     notes: str | None = Field(default=None, max_length=5000)
+
+    @field_validator("company", "role", "status")
+    @classmethod
+    def reject_null_required_fields(cls, value):
+        if value is None:
+            raise ValueError("This field cannot be null.")
+        return value
 
 
 class ApplicationRead(ApplicationFields):

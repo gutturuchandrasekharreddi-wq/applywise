@@ -15,7 +15,7 @@ from .schemas import ApplicationCreate, ApplicationRead, ApplicationUpdate, Matc
 app = FastAPI(
     title="ApplyWise API",
     description="A local-first job search tracker with explainable resume matching.",
-    version="1.0.0",
+    version="1.1.0",
 )
 STATIC_DIR = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")

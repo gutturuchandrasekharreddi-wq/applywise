@@ -2,6 +2,7 @@
 
 import os
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Iterator
 
@@ -29,7 +30,7 @@ def get_db() -> Iterator[sqlite3.Connection]:
 
 def initialize_database() -> None:
     """Create the application table and useful indexes if they do not exist."""
-    with connect() as connection:
+    with closing(connect()) as connection, connection:
         connection.executescript(
             """
             CREATE TABLE IF NOT EXISTS applications (
